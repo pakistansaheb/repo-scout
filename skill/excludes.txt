@@ -1,0 +1,2 @@
+# Words or phrases that never trigger repo-scout, one per line.
+# Put private ones (your employer's tasks, client names) in excludes.local.txt instead: it is never committed.
