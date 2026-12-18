@@ -152,7 +152,7 @@ def slim(repo, weights):
         "repo": repo["full_name"], "url": repo["html_url"], "kind": kind_of(repo),
         "about": (repo.get("description") or "")[:160], "stars": repo["stargazers_count"],
         "last_push": repo["pushed_at"][:10], "licence": (repo.get("license") or {}).get("spdx_id"),
-        "repo_size_mb": round(repo["size"] / 1024, 1),  # whole repo with history, not install size
+        "repo_size_mb": max(round(repo["size"] / 1024, 1), 0.1) if repo.get("size") else None,  # whole repo with history; None = GitHub has not measured it
         "score": score(repo, weights), "risks": risk_flags(repo),
     }
 

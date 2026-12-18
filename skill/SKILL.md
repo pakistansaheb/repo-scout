@@ -27,7 +27,8 @@ Find the right tools before building, not after. Takes about a minute for small 
    | app / SaaS | the framework name, ui ux design, testing |
    | data / automation | the service name (e.g. gmail, notion), automation |
 
-2. **Reuse first.** Check the skills listed in this session and installed plugins. For each need, name the installed skill that covers it, or mark it as a gap. Show this in one short line, e.g. "Using: impeccable (design), seo-audit (SEO). Gap: scroll animation." Then actually invoke those skills when you build. If every need is covered, say so and go to step 7.
+2. **Reuse first.** Check the skills listed in this session and installed plugins. A need counts as covered only when an installed skill is *specifically* about it: its name or description names that need. General design, frontend or coding skills do not cover specialist needs like logo, brand, thumbnail, print, game art, video or a named service. When unsure, treat it as a gap: a search takes about ten seconds.
+   Write the result in your reply to the user (not only in your thinking), in one short line, e.g. "Using: impeccable (design), seo-audit (SEO). Gap: scroll animation." Then actually invoke those skills when you build. If every need is genuinely covered, say so in that line and go to step 7.
 
 3. **Search** the needs that are left:
    `python ~/.claude/skills/repo-scout/scripts/rank_repos.py --skills "<need>" "<need>" --disk`
@@ -38,6 +39,7 @@ Find the right tools before building, not after. Takes about a minute for small 
 5. **Show the table and stop.** One row per tool:
    tool | what it adds to *this* project | stars | last push | repo size | what it pulls in | risks | install path (project / global).
    Under it: free disk space. Recommend at most two. Nothing is installed before the user says yes and picks project or global for each.
+   This is a hard stop: once a search has run, end your turn with the table and wait for the user's answer, even if the results look weak or you could build without them. Do not write files, plan the build or start the work in the same turn. The only exception is a search with no relevant results: then say in one line what you searched and that nothing was worth adding, and carry on with what's installed.
 
 6. **Install** what was approved, pinned to a commit:
    - `rank_repos.py --sha owner/repo` for the commit.
@@ -48,4 +50,4 @@ Find the right tools before building, not after. Takes about a minute for small 
 
 7. **Report** in one or two lines which skills you're using, and for any installs what went where, its size on disk, and how to remove it. Then start the actual work.
 
-If GitHub rate-limits, use the partial results and say so. If nothing useful turns up, say so in one line and carry on with what's installed.
+If GitHub rate-limits, use the partial results and say so.
